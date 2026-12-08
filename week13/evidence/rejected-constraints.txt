@@ -1,0 +1,8 @@
+=== Test 1: Duplicate UNIQUE pet name ('Mochi') ===
+ERROR 1062 (23000) at line 1: Duplicate entry 'Mochi' for key 'clinic_pets.uk_clinic_pet_name'
+
+=== Test 2: Invalid FOREIGN KEY (owner_id = 999) ===
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`infoman1_week13_f1`.`clinic_pets`, CONSTRAINT `fk_clinic_pet_owner` FOREIGN KEY (`owner_id`) REFERENCES `clinic_owners` (`owner_id`))
+
+=== Test 3: Violated CHECK constraint (age = -1) ===
+ERROR 3819 (HY000) at line 1: Check constraint 'chk_clinic_pet_age' is violated.

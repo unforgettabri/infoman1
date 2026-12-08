@@ -1,0 +1,65 @@
+=== Direct MySQL SELECT (infoman1_week13_f1) ===
+pet_id	name	species	age	owner_name
+1	Mochi	Dog	3	Alex Santos
+2	Biscuit	Cat	2	Elena Cruz
+3	Pippin	Rabbit	1	Marco Vega
+4	Kiko	Dog	5	Alex Santos
+
+=== Application API GET /api/pets ===
+{
+    "content":  [
+                    {
+                        "id":  1,
+                        "name":  "Mochi",
+                        "species":  "Dog",
+                        "age":  3,
+                        "ownerId":  1
+                    },
+                    {
+                        "id":  2,
+                        "name":  "Biscuit",
+                        "species":  "Cat",
+                        "age":  2,
+                        "ownerId":  2
+                    },
+                    {
+                        "id":  3,
+                        "name":  "Pippin",
+                        "species":  "Rabbit",
+                        "age":  1,
+                        "ownerId":  3
+                    },
+                    {
+                        "id":  4,
+                        "name":  "Kiko",
+                        "species":  "Dog",
+                        "age":  5,
+                        "ownerId":  1
+                    }
+                ],
+    "empty":  false,
+    "first":  true,
+    "last":  true,
+    "number":  0,
+    "numberOfElements":  4,
+    "pageable":  {
+                     "offset":  0,
+                     "pageNumber":  0,
+                     "pageSize":  10,
+                     "paged":  true,
+                     "sort":  {
+                                  "empty":  false,
+                                  "sorted":  true,
+                                  "unsorted":  false
+                              },
+                     "unpaged":  false
+                 },
+    "size":  10,
+    "sort":  {
+                 "empty":  false,
+                 "sorted":  true,
+                 "unsorted":  false
+             },
+    "totalElements":  4,
+    "totalPages":  1
+}
