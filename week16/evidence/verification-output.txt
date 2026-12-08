@@ -1,0 +1,28 @@
+check_name
+--- 1A. LEFT JOIN Report (COUNT(child.id) vs COUNT(*)) ---
+vet_id	veterinarian_name	actual_appointments	raw_join_rows
+1	Jamie Reyes	2	2
+2	Carla Mendoza	1	1
+3	Devon Lim	1	1
+4	Nora Tan	0	1
+check_name
+--- 1B. Filter in ON vs WHERE (Preserves zero-match parent) ---
+vet_id	veterinarian_name	dec10_to_14_appointments
+1	Jamie Reyes	2
+2	Carla Mendoza	1
+3	Devon Lim	0
+4	Nora Tan	0
+check_name
+--- 2A. Duplicate UNIQUE pet name (expected ERROR 1062) ---
+ERROR 1062 (23000) at line 40: Duplicate entry 'Mochi' for key 'clinic_pets.uk_clinic_pet_name'
+check_name
+--- 2B. Invalid FOREIGN KEY owner_id=999 (expected ERROR 1452) ---
+ERROR 1452 (23000) at line 43: Cannot add or update a child row: a foreign key constraint fails (`infoman1_week16_f4`.`clinic_pets`, CONSTRAINT `fk_clinic_pet_owner` FOREIGN KEY (`owner_id`) REFERENCES `clinic_owners` (`owner_id`))
+check_name
+--- 2C. Negative CHECK age=-1 (expected ERROR 3819) ---
+ERROR 3819 (HY000) at line 46: Check constraint 'chk_clinic_pet_age' is violated.
+check_name
+--- 3. EXPLAIN Join + Species Filter ---
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	p	NULL	index	fk_clinic_pet_owner	PRIMARY	8	NULL	5	20.00	Using where
+1	SIMPLE	o	NULL	eq_ref	PRIMARY	PRIMARY	8	infoman1_week16_f4.p.owner_id	1	100.00	NULL
