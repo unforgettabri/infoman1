@@ -1,0 +1,10 @@
+=== Runtime User (clinic_app_f3) Allowed DML (INSERT, SELECT, UPDATE, DELETE) ===
+pet_id	name	species	age
+5	F3ProbePet	Cat	2
+pet_id	name	age
+5	F3ProbePet	3
+pet_count_after_cleanup
+4
+
+=== Runtime User (clinic_app_f3) Denied DDL (CREATE TABLE) ===
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'clinic_app_f3'@'localhost' for table 'unauthorized_runtime_ddl'

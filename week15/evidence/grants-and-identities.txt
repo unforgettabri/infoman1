@@ -1,0 +1,26 @@
+=== Runtime Session Identity & Grants (clinic_app_f3) ===
+USER()	CURRENT_USER()	DATABASE()
+clinic_app_f3@localhost	clinic_app_f3@localhost	infoman1_week15_f3
+Grants for clinic_app_f3@localhost
+GRANT USAGE ON *.* TO `clinic_app_f3`@`localhost`
+GRANT SELECT, INSERT, UPDATE, DELETE ON `infoman1_week15_f3`.* TO `clinic_app_f3`@`localhost`
+
+=== Report Session Identity & Grants (clinic_report_f3) ===
+USER()	CURRENT_USER()	DATABASE()
+clinic_report_f3@localhost	clinic_report_f3@localhost	infoman1_week15_f3
+Grants for clinic_report_f3@localhost
+GRANT USAGE ON *.* TO `clinic_report_f3`@`localhost`
+GRANT SELECT ON `infoman1_week15_f3`.`v_clinic_schedule_summary` TO `clinic_report_f3`@`localhost`
+GRANT SELECT ON `infoman1_week15_f3`.`v_vet_workload_summary` TO `clinic_report_f3`@`localhost`
+
+=== SHOW CREATE VIEW (Security Context) ===
+*************************** 1. row ***************************
+                View: v_clinic_schedule_summary
+         Create View: CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_clinic_schedule_summary` AS select `a`.`appointment_id` AS `appointment_id`,`a`.`appointment_date` AS `appointment_date`,`a`.`reason_for_visit` AS `reason_for_visit`,`p`.`pet_id` AS `pet_id`,`p`.`name` AS `pet_name`,`p`.`species` AS `species`,concat(`o`.`first_name`,' ',`o`.`last_name`) AS `owner_name`,concat(`v`.`first_name`,' ',`v`.`last_name`) AS `veterinarian_name`,`v`.`specialization` AS `specialization`,`v`.`appointment_count` AS `vet_appointment_count` from (((`clinic_appointments` `a` join `clinic_pets` `p` on((`p`.`pet_id` = `a`.`pet_id`))) join `clinic_owners` `o` on((`o`.`owner_id` = `p`.`owner_id`))) join `clinic_veterinarians` `v` on((`v`.`vet_id` = `a`.`vet_id`)))
+character_set_client: cp850
+collation_connection: cp850_general_ci
+*************************** 1. row ***************************
+                View: v_vet_workload_summary
+         Create View: CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_vet_workload_summary` AS select `v`.`vet_id` AS `vet_id`,concat(`v`.`first_name`,' ',`v`.`last_name`) AS `veterinarian_name`,`v`.`specialization` AS `specialization`,count(`a`.`appointment_id`) AS `scheduled_appointments` from (`clinic_veterinarians` `v` left join `clinic_appointments` `a` on((`a`.`vet_id` = `v`.`vet_id`))) group by `v`.`vet_id`,`v`.`first_name`,`v`.`last_name`,`v`.`specialization`
+character_set_client: cp850
+collation_connection: cp850_general_ci

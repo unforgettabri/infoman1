@@ -1,0 +1,27 @@
+=== Report User (clinic_report_f3) Allowed View SELECT ===
+appointment_id	appointment_date	pet_name	owner_name	veterinarian_name
+1	2026-12-10	Mochi	Alex Santos	Jamie Reyes
+2	2026-12-12	Biscuit	Elena Cruz	Jamie Reyes
+3	2026-12-14	Pippin	Marco Vega	Carla Mendoza
+4	2026-12-16	Kiko	Alex Santos	Devon Lim
+
+=== Report User (clinic_report_f3) Denied Base-Table Write & Read ===
+ERROR 1142 (42000) at line 1: INSERT command denied to user 'clinic_report_f3'@'localhost' for table 'clinic_pets'
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'clinic_report_f3'@'localhost' for table 'clinic_pets'
+
+=== Report User After REVOKE (Reconnected Session) ===
+Grants for clinic_report_f3@localhost
+GRANT USAGE ON *.* TO `clinic_report_f3`@`localhost`
+GRANT SELECT ON `infoman1_week15_f3`.`v_vet_workload_summary` TO `clinic_report_f3`@`localhost`
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'clinic_report_f3'@'localhost' for table 'v_clinic_schedule_summary'
+
+=== Report User After RESTORE GRANT (Reconnected Session) ===
+Grants for clinic_report_f3@localhost
+GRANT USAGE ON *.* TO `clinic_report_f3`@`localhost`
+GRANT SELECT ON `infoman1_week15_f3`.`v_clinic_schedule_summary` TO `clinic_report_f3`@`localhost`
+GRANT SELECT ON `infoman1_week15_f3`.`v_vet_workload_summary` TO `clinic_report_f3`@`localhost`
+appointment_id	pet_name	veterinarian_name
+1	Mochi	Jamie Reyes
+2	Biscuit	Jamie Reyes
+3	Pippin	Carla Mendoza
+4	Kiko	Devon Lim
