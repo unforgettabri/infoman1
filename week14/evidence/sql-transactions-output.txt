@@ -1,0 +1,55 @@
+step
+--- SCENARIO A: BEFORE COMMIT ---
+appt_count
+4
+vet_id	appointment_count
+1	2
+vet_id	appointment_count
+1	2
+vet_rows_updated
+1
+step
+--- SCENARIO A: AFTER COMMIT ---
+appt_count
+5
+vet_id	appointment_count
+1	3
+step
+--- SCENARIO B: BEFORE SAVEPOINT TEST ---
+appt_count
+5
+vet_id	appointment_count
+2	1
+vet_id	appointment_count
+2	1
+step
+--- SCENARIO B: BOTH MUTATIONS VISIBLE BEFORE ROLLBACK TO SAVEPOINT ---
+appt_count_in_tx
+6
+vet_id	vet2_count_in_tx
+2	2
+step
+--- SCENARIO B: AFTER ROLLBACK TO SAVEPOINT (2nd mutation undone, 1st remains) ---
+appt_count_after_sp
+6
+vet_id	vet2_count_after_sp
+2	1
+step
+--- SCENARIO B: AFTER FULL ROLLBACK (both reverted to before-state) ---
+appt_count_after_full_rb
+5
+vet_id	vet2_count_after_full_rb
+2	1
+step
+--- SCENARIO C: BEFORE CONTROLLED FAILURE ---
+appt_count_before_fail
+5
+vet_id	vet2_count_before_fail
+2	1
+ERROR 1644 (45000) at line 78: Intentional Week 14 second-write failure
+step
+--- SCENARIO C: AFTER ROLLBACK (both tables match before-state) ---
+appt_count_after_fail
+5
+vet_id	vet2_count_after_fail
+2	1
