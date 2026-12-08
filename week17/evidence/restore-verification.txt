@@ -1,0 +1,43 @@
+=== 1. Tool Versions ===
+mysqldump  Ver 8.0.46 for Win64 on x86_64 (MySQL Community Server - GPL)
+server_version	target_db	runtime_user
+8.0.46	infoman1_week17_restore_check	clinic_release@localhost
+
+=== 2. Restored Table Counts ===
+owners	pets	vets	appointments	vaccinations
+1	2	1	2	1
+
+=== 3. Restored View Output (v_clinic_schedule_summary) ===
+appointment_id	appointment_date	pet_name	owner_name	veterinarian_name	vet_appointment_count
+1	2026-12-08	Mochi	Alex Santos	Jamie Reyes	1
+2	2026-12-22	Mochi	Alex Santos	Jamie Reyes	1
+
+=== 4. Constraint & Least-Privilege Verification on Restore Target ===
+ERROR 1216 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails
+ERROR 1142 (42000) at line 1: CREATE command denied to user 'clinic_release'@'localhost' for table 'unauthorized_restore_ddl'
+=== 5. Application Runtime Verification Against Restore Target (infoman1_week17_restore_check) ===
+GET /api/health: {"status":"UP","database":"UP"}
+GET /api/appointments:
+{
+    "value":  [
+                  {
+                      "id":  1,
+                      "appointmentDate":  "2026-12-08",
+                      "reasonForVisit":  "Annual checkup",
+                      "petId":  1,
+                      "petName":  "Mochi",
+                      "veterinarianId":  1,
+                      "veterinarianName":  "Jamie Reyes"
+                  },
+                  {
+                      "id":  2,
+                      "appointmentDate":  "2026-12-22",
+                      "reasonForVisit":  "Release rehearsal checkup",
+                      "petId":  1,
+                      "petName":  "Mochi",
+                      "veterinarianId":  1,
+                      "veterinarianName":  "Jamie Reyes"
+                  }
+              ],
+    "Count":  2
+}
